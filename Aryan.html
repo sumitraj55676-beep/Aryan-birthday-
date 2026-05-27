@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Aryan Birthday Surprise</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+radial-gradient(circle,#0d0024,#020005);
+color:white;
+}
+
+.bg{
+position:absolute;
+inset:0;
+
+background:
+radial-gradient(#ffffff22 1px,transparent 1px);
+
+background-size:45px 45px;
+
+animation:move 20s linear infinite;
+}
+
+@keyframes move{
+to{
+transform:translateY(45px);
+}
+}
+
+.box{
+position:relative;
+cursor:pointer;
+
+animation:
+pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+50%{
+transform:scale(1.08);
+}
+
+}
+
+.gift{
+
+width:220px;
+height:220px;
+
+border-radius:25px;
+
+background:
+linear-gradient(
+145deg,
+#ff006e,
+#ff6ec7
+);
+
+box-shadow:
+0 0 80px #ff0088;
+
+}
+
+.v{
+
+position:absolute;
+
+left:95px;
+
+width:30px;
+
+height:220px;
+
+background:gold;
+
+}
+
+.h{
+
+position:absolute;
+
+top:95px;
+
+width:220px;
+
+height:30px;
+
+background:gold;
+
+}
+
+.lid{
+
+position:absolute;
+
+width:240px;
+
+height:60px;
+
+left:-10px;
+
+top:-35px;
+
+background:#ff3388;
+
+border-radius:18px;
+
+transition:1.3s;
+
+}
+
+.open .lid{
+
+transform:
+translateY(-260px)
+rotate(-25deg);
+
+opacity:0;
+
+}
+
+.flash{
+
+position:absolute;
+
+inset:0;
+
+background:white;
+
+opacity:0;
+
+pointer-events:none;
+
+}
+
+.flash.show{
+
+animation:
+flash .8s;
+
+}
+
+@keyframes flash{
+
+50%{
+opacity:1;
+}
+
+}
+
+.card{
+
+position:absolute;
+
+left:50%;
+
+top:50%;
+
+width:420px;
+
+padding:35px;
+
+border-radius:30px;
+
+background:
+rgba(255,255,255,.12);
+
+backdrop-filter:blur(15px);
+
+text-align:center;
+
+opacity:0;
+
+transform:
+translate(-50%,40%)
+scale(.4);
+
+transition:2s;
+
+box-shadow:
+0 0 80px cyan;
+
+}
+
+.open .card{
+
+opacity:1;
+
+transform:
+translate(-50%,-120%)
+scale(1);
+
+}
+
+.title{
+
+font-size:42px;
+
+color:gold;
+
+animation:
+glow 1.5s infinite;
+
+}
+
+@keyframes glow{
+
+50%{
+
+text-shadow:
+0 0 30px gold;
+
+}
+
+}
+
+.sub{
+
+font-size:24px;
+
+margin:15px;
+
+color:#ff9fe8;
+
+}
+
+.party{
+
+font-size:32px;
+
+margin-top:20px;
+
+color:#00ffff;
+
+opacity:0;
+
+transition:3s;
+
+}
+
+.open .party{
+
+opacity:1;
+
+}
+
+.fx{
+
+position:absolute;
+
+left:50%;
+
+top:55%;
+
+font-size:38px;
+
+opacity:0;
+
+}
+
+.open .fx{
+
+animation:
+blast 2.5s linear infinite;
+
+}
+
+@keyframes blast{
+
+0%{
+
+opacity:1;
+
+transform:
+translate(0,0)
+scale(.3);
+
+}
+
+100%{
+
+opacity:0;
+
+transform:
+translate(
+calc(-650px + 1300px*var(--x)),
+-800px
+)
+
+rotate(900deg);
+
+}
+
+}
+
+.balloon{
+
+position:absolute;
+
+bottom:-150px;
+
+font-size:80px;
+
+opacity:0;
+
+}
+
+.open .balloon{
+
+opacity:1;
+
+animation:
+up 7s linear infinite;
+
+}
+
+@keyframes up{
+
+to{
+transform:
+translateY(-140vh);
+}
+
+}
+
+.tap{
+
+position:absolute;
+
+bottom:45px;
+
+font-size:24px;
+
+animation:
+pulse 1.5s infinite;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="flash"></div>
+
+<div class="box" onclick="party()">
+
+<div class="lid"></div>
+
+<div class="gift">
+
+<div class="v"></div>
+<div class="h"></div>
+
+</div>
+
+<div class="card">
+
+<div class="title">
+🎂 HAPPY BIRTHDAY
+</div>
+
+<div class="sub">
+ARYAN • 16
+</div>
+
+<br>
+
+🎉 Welcome to your next level
+
+<br><br>
+
+🎂 Cake  
+🎈 Fun  
+🎵 Music  
+🎆 Madness  
+
+<br><br>
+
+✨ LEVEL 16 UNLOCKED ✨
+
+<div class="party">
+🎊 PARTY STARTS NOW 🎊
+</div>
+
+</div>
+
+<div class="fx" style="--x:0">🎉</div>
+<div class="fx" style="--x:.2">🎆</div>
+<div class="fx" style="--x:.4">✨</div>
+<div class="fx" style="--x:.6">🎊</div>
+<div class="fx" style="--x:.8">🎈</div>
+
+<div class="balloon" style="left:-180px">
+🎈
+</div>
+
+<div class="balloon" style="left:340px">
+🎈
+</div>
+
+</div>
+
+<div class="tap">
+🎁 OPEN THE BOX FOR SURPRISE
+</div>
+
+<script>
+
+function song(){
+
+const ctx=
+new(
+window.AudioContext||
+window.webkitAudioContext
+)();
+
+const n=[262,262,294,262,349,330,
+262,262,294,262,392,349];
+
+n.forEach((f,i)=>{
+
+let o=
+ctx.createOscillator();
+
+let g=
+ctx.createGain();
+
+o.connect(g);
+
+g.connect(
+ctx.destination
+);
+
+o.frequency.value=f;
+
+g.gain.value=.08;
+
+o.start(
+ctx.currentTime+
+i*.32
+);
+
+o.stop(
+ctx.currentTime+
+i*.32+
+.28
+);
+
+});
+
+}
+
+function party(){
+
+document
+.querySelector(".box")
+.classList
+.add("open");
+
+document
+.querySelector(".flash")
+.classList
+.add("show");
+
+song();
+
+navigator
+.vibrate?.(
+[100,50,100,50,200]
+);
+
+}
+
+</script>
+
+</body>
+</html>
